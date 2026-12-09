@@ -44,7 +44,7 @@ export function CodeBlock(): string {
               <div class="w-1.5 h-1.5 bg-secondary"></div>
               <div class="w-1.5 h-1.5 bg-primary"></div>
             </div>
-            <span class="text-[10px] font-mono text-border-ui uppercase tracking-widest">platformio.ini</span>
+            <span class="text-[10px] font-mono text-text-muted uppercase tracking-widest">platformio.ini</span>
           </div>
           <div class="p-6 font-mono text-sm overflow-x-auto leading-relaxed">
             <pre class="text-text-high"><span class="text-text-muted">; PixelRoot32 <span data-version-label>v1.14.0</span></span>
@@ -65,7 +65,7 @@ lib_deps =
               <div class="w-1.5 h-1.5 bg-secondary"></div>
               <div class="w-1.5 h-1.5 bg-primary"></div>
             </div>
-            <span class="text-[10px] font-mono text-border-ui uppercase tracking-widest">main.cpp</span>
+            <span class="text-[10px] font-mono text-text-muted uppercase tracking-widest">main.cpp</span>
           </div>
           <div class="p-6 font-mono text-sm overflow-x-auto leading-relaxed">
             <pre class="text-text-high"><span class="text-retro">#include</span> <span class="text-secondary">&lt;core/Engine.h&gt;</span>
