@@ -3,7 +3,6 @@
  * Live code example section showing the API in action
  */
 import { i18n } from '../i18n';
-import { icon } from 'pixelroot32-components-landing-page';
 
 export function CodeBlock(): string {
   return `<section id="code" class="py-24 relative overflow-hidden">
@@ -16,21 +15,15 @@ export function CodeBlock(): string {
         </p>
         <ul class="space-y-4">
           <li class="flex items-start gap-3">
-            <div class="mt-1 w-5 h-5 bg-panel border-2 border-border-ui flex items-center justify-center flex-shrink-0">
-              <span class="text-primary">${icon('check', 'w-3 h-3')}</span>
-            </div>
+            <span class="mt-2 w-2 h-2 bg-retro flex-shrink-0" aria-hidden="true"></span>
             <span class="text-sm font-medium">${i18n.t('code.feature1')}</span>
           </li>
           <li class="flex items-start gap-3">
-            <div class="mt-1 w-5 h-5 bg-panel border-2 border-border-ui flex items-center justify-center flex-shrink-0">
-              <span class="text-primary">${icon('check', 'w-3 h-3')}</span>
-            </div>
+            <span class="mt-2 w-2 h-2 bg-retro flex-shrink-0" aria-hidden="true"></span>
             <span class="text-sm font-medium">${i18n.t('code.feature2')}</span>
           </li>
           <li class="flex items-start gap-3">
-            <div class="mt-1 w-5 h-5 bg-panel border-2 border-border-ui flex items-center justify-center flex-shrink-0">
-              <span class="text-primary">${icon('check', 'w-3 h-3')}</span>
-            </div>
+            <span class="mt-2 w-2 h-2 bg-retro flex-shrink-0" aria-hidden="true"></span>
             <span class="text-sm font-medium">${i18n.t('code.feature3')}</span>
           </li>
         </ul>
@@ -38,15 +31,15 @@ export function CodeBlock(): string {
 
       <div class="lg:w-1/2 w-full space-y-4">
         <div class="bg-surface border-2 border-border-ui shadow-block overflow-hidden">
-          <div class="flex items-center justify-between px-4 py-2 bg-panel border-b-2 border-border-ui">
+          <div class="flex items-center justify-between px-4 py-2 bg-chrome border-b-2 border-border-ui">
+            <span class="text-[10px] font-mono text-white tracking-widest">platformio.ini</span>
             <div class="flex gap-1.5">
-              <div class="w-1.5 h-1.5 bg-retro"></div>
-              <div class="w-1.5 h-1.5 bg-secondary"></div>
               <div class="w-1.5 h-1.5 bg-primary"></div>
+              <div class="w-1.5 h-1.5 bg-retro"></div>
+              <div class="w-1.5 h-1.5 bg-palette-green"></div>
             </div>
-            <span class="text-[10px] font-mono text-text-muted uppercase tracking-widest">platformio.ini</span>
           </div>
-          <div class="p-6 font-mono text-sm overflow-x-auto leading-relaxed">
+          <div class="p-6 bg-background font-mono text-sm overflow-x-auto leading-relaxed">
             <pre class="text-text-high"><span class="text-text-muted">; PixelRoot32 <span data-version-label>v1.14.0</span></span>
 build_unflags = -std=gnu++11
 build_flags =
@@ -59,15 +52,15 @@ lib_deps =
         </div>
 
         <div class="bg-surface border-2 border-border-ui shadow-block overflow-hidden">
-          <div class="flex items-center justify-between px-4 py-2 bg-panel border-b-2 border-border-ui">
+          <div class="flex items-center justify-between px-4 py-2 bg-chrome border-b-2 border-border-ui">
+            <span class="text-[10px] font-mono text-white tracking-widest">main.cpp</span>
             <div class="flex gap-1.5">
-              <div class="w-1.5 h-1.5 bg-retro"></div>
-              <div class="w-1.5 h-1.5 bg-secondary"></div>
               <div class="w-1.5 h-1.5 bg-primary"></div>
+              <div class="w-1.5 h-1.5 bg-retro"></div>
+              <div class="w-1.5 h-1.5 bg-palette-green"></div>
             </div>
-            <span class="text-[10px] font-mono text-text-muted uppercase tracking-widest">main.cpp</span>
           </div>
-          <div class="p-6 font-mono text-sm overflow-x-auto leading-relaxed">
+          <div class="p-6 bg-background font-mono text-sm overflow-x-auto leading-relaxed">
             <pre class="text-text-high"><span class="text-retro">#include</span> <span class="text-secondary">&lt;core/Engine.h&gt;</span>
 <span class="text-retro">#include</span> <span class="text-secondary">&lt;graphics/DisplayConfig.h&gt;</span>
 <span class="text-retro">#include</span> <span class="text-secondary">&lt;input/InputConfig.h&gt;</span>

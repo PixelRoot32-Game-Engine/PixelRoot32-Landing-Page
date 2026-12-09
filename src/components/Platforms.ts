@@ -21,12 +21,12 @@ export function Platforms(): string {
     <div class="overflow-x-auto">
       <table class="w-full border-collapse">
         <thead>
-          <tr class="border-b-2 border-border-ui">
-            <th class="text-left py-4 px-4 font-mono text-xs uppercase tracking-wider text-text-muted">${i18n.t('platforms.table.platform')}</th>
-            <th class="text-center py-4 px-4 font-mono text-xs uppercase tracking-wider text-text-muted">${i18n.t('platforms.table.fpu')}</th>
-            <th class="text-center py-4 px-4 font-mono text-xs uppercase tracking-wider text-text-muted">${i18n.t('platforms.table.cores')}</th>
-            <th class="text-center py-4 px-4 font-mono text-xs uppercase tracking-wider text-text-muted">${i18n.t('platforms.table.scalar')}</th>
-            <th class="text-center py-4 px-4 font-mono text-xs uppercase tracking-wider text-text-muted">${i18n.t('platforms.table.audio')}</th>
+          <tr class="bg-chrome">
+            <th class="text-left py-4 px-4 font-mono text-xs uppercase tracking-wider text-white">${i18n.t('platforms.table.platform')}</th>
+            <th class="text-center py-4 px-4 font-mono text-xs uppercase tracking-wider text-white">${i18n.t('platforms.table.fpu')}</th>
+            <th class="text-center py-4 px-4 font-mono text-xs uppercase tracking-wider text-white">${i18n.t('platforms.table.cores')}</th>
+            <th class="text-center py-4 px-4 font-mono text-xs uppercase tracking-wider text-white">${i18n.t('platforms.table.scalar')}</th>
+            <th class="text-center py-4 px-4 font-mono text-xs uppercase tracking-wider text-white">${i18n.t('platforms.table.audio')}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-border-ui/50">
