@@ -3,7 +3,7 @@
  * Main hero section with tagline, value proposition, and primary CTAs
  */
 import { i18n } from '../i18n';
-import { Button, Card } from 'pixelroot32-components-landing-page';
+import { Button, Card, Chip } from 'pixelroot32-components-landing-page';
 
 export function Hero(): string {
   return `<main class="pt-32 pb-16 lg:pt-[208px] lg:pb-[168px] relative overflow-hidden">
@@ -13,9 +13,14 @@ export function Hero(): string {
   </div>
 
   <div class="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-16 text-center">
-    <div class="inline-flex items-center justify-center h-7 w-52 px-4 bg-surface border-2 border-border-ui text-secondary text-[10px] font-mono font-bold uppercase tracking-widest mb-7">
-      <span id="hero-version">${i18n.t('hero.version')}</span>
-    </div>
+    <!-- Version tag: the shared chip, with the live dot and the hero-version hook on its label. -->
+    ${Chip({
+      label: i18n.t('hero.version'),
+      tone: 'version',
+      dot: true,
+      labelId: 'hero-version',
+      className: 'uppercase mb-7'
+    })}
     
     <h1 class="font-display font-bold text-5xl lg:text-[76px] mb-[22px] leading-[1.08]">
       ${i18n.t('hero.title').replace(/\.\s+/g, '.<br>')}
