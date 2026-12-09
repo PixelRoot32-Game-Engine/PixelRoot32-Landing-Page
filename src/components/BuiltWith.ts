@@ -125,13 +125,12 @@ function projectCard(project: Project): string {
   const title = i18n.t(project.key);
 
   return `<div class="group cursor-pointer">
-        <div class="flex h-full flex-col overflow-hidden bg-surface border-2 ${accent.border} transition-shadow duration-200 hover:shadow-block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-retro" data-builtwith-project="${project.slug}" role="button" tabindex="0" aria-label="${title}">
-          <div class="relative m-0.5 aspect-[408/240] overflow-hidden bg-background">
-            <img src="${project.image}" alt="${project.alt}" loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
-            <span class="absolute bottom-[10px] left-9 inline-flex h-7 min-w-[64px] items-center justify-center rounded-full px-3 text-[10px] font-mono font-bold uppercase leading-none ${accent.pill}">ESP32</span>
-          </div>
-          <div class="flex flex-1 flex-col px-[14px] pt-1.5 pb-6">
-            <h3 class="text-xl font-bold leading-[1.2] text-white transition-colors ${accent.title}">${title}</h3>
+        <div class="relative aspect-square overflow-hidden bg-surface border-2 ${accent.border} transition-shadow duration-200 hover:shadow-block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-retro" data-builtwith-project="${project.slug}" role="button" tabindex="0" aria-label="${title}">
+          <img src="${project.image}" alt="${project.alt}" loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+          <span class="absolute top-2 right-2 inline-flex h-7 min-w-[64px] items-center justify-center rounded-full px-3 text-[10px] font-mono font-bold uppercase leading-none ${accent.pill}">ESP32</span>
+          <!-- The shipped card floats its copy over the capture: black at 80% plus a 2px blur, 176px tall. -->
+          <div class="absolute bottom-0 left-0 right-0 flex h-44 flex-col overflow-hidden bg-background/80 px-6 py-6 backdrop-blur-[2px]">
+            <h3 class="line-clamp-1 text-xl font-bold leading-[1.2] text-white transition-colors ${accent.title}">${title}</h3>
             <p class="mt-2 line-clamp-3 text-[15px] leading-[1.4] text-text-muted">${i18n.t(`${project.key}.description`)}</p>
             <div class="mt-auto flex items-center justify-center gap-2 pt-4 text-[11px] font-mono text-palette-grey-mid">
               <span>${i18n.t('builtwith.by')}</span>
