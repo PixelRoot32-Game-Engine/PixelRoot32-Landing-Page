@@ -90,7 +90,7 @@ export function Features(): string {
     </div>
 
     <div class="text-center">
-      <a href="${DOCS_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-surface border-2 border-border-ui hover:border-primary transition-colors shadow-block font-mono font-bold uppercase tracking-wider text-sm">
+      <a href="${DOCS_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-surface border-2 border-border-ui hover:border-primary transition-colors shadow-block font-mono font-bold text-sm">
         ${i18n.t('features.more')}
       </a>
     </div>

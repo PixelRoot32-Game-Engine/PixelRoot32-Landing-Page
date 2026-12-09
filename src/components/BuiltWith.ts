@@ -13,7 +13,7 @@ const DEMOS_REPO_URL = 'https://github.com/PixelRoot32-Game-Engine/PixelRoot32-D
  */
 const ACCENTS = {
   primary: {
-    border: 'hover:border-primary',
+    border: 'border-primary',
     badge: 'bg-panel border-border-ui',
     badgeText: 'text-primary',
     badgeSolid: 'bg-primary text-white',
@@ -21,7 +21,7 @@ const ACCENTS = {
     link: 'hover:text-primary',
   },
   secondary: {
-    border: 'hover:border-secondary',
+    border: 'border-secondary',
     badge: 'bg-panel border-border-ui',
     badgeText: 'text-secondary',
     badgeSolid: 'bg-secondary text-background',
@@ -29,7 +29,7 @@ const ACCENTS = {
     link: 'hover:text-secondary',
   },
   retro: {
-    border: 'hover:border-retro',
+    border: 'border-retro',
     badge: 'bg-panel border-border-ui',
     badgeText: 'text-retro',
     badgeSolid: 'bg-retro text-background',
@@ -111,8 +111,8 @@ function projectCard(project: Project): string {
   return `<div class="group cursor-pointer">
         <div class="bg-surface border-2 border-border-ui ${accent.border} transition-all shadow-block hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-block-hover overflow-hidden relative aspect-square" data-builtwith-project="${project.slug}" role="button" tabindex="0" aria-label="${i18n.t(project.key)}">
           <img src="${project.image}" alt="${project.alt}" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
-          <div class="absolute top-2 right-2 ${accent.badge} px-2 py-1 rounded-full border-2">
-            <span class="text-[10px] font-mono font-bold ${accent.badgeText} uppercase">ESP32</span>
+          <div class="absolute top-2 right-2 ${accent.badgeSolid} px-2 py-1 rounded-full">
+            <span class="text-[10px] font-mono font-bold uppercase">ESP32</span>
           </div>
           <div class="absolute bottom-0 left-0 right-0 h-44 p-6 flex flex-col overflow-hidden bg-background/85">
             <h3 class="text-xl font-bold mb-2 line-clamp-1 ${accent.title} transition-colors">${i18n.t(project.key)}</h3>
@@ -140,7 +140,7 @@ export function BuiltWith(): string {
     </div>
 
     <div class="mt-12 text-center">
-      <a href="${DEMOS_REPO_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-surface border-2 border-border-ui hover:border-primary transition-colors shadow-block font-mono font-bold uppercase tracking-wider text-sm">
+      <a href="${DEMOS_REPO_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-surface border-2 border-border-ui hover:border-primary transition-colors shadow-block font-mono font-bold text-sm">
         ${i18n.t('builtwith.more_samples')}
       </a>
     </div>

@@ -3,7 +3,7 @@
  * Main hero section with tagline, value proposition, and primary CTAs
  */
 import { i18n } from '../i18n';
-import { Button, Card, icon } from 'pixelroot32-components-landing-page';
+import { Button, Card } from 'pixelroot32-components-landing-page';
 
 export function Hero(): string {
   return `<main class="pt-32 pb-16 lg:pt-48 lg:pb-32 relative overflow-hidden">
@@ -13,8 +13,7 @@ export function Hero(): string {
   </div>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-panel border-2 border-border-ui text-text-muted text-xs font-mono mb-8">
-      <span class="w-2 h-2 bg-retro" aria-hidden="true"></span>
+    <div class="inline-flex items-center px-4 py-2 bg-panel border-2 border-border-ui text-text-muted text-[10px] font-mono uppercase tracking-widest mb-8">
       <span id="hero-version">${i18n.t('hero.version')}</span>
     </div>
     
@@ -49,21 +48,18 @@ export function Hero(): string {
         title: i18n.t('hero.feature1.title'),
         description: i18n.t('hero.feature1.description'),
         variant: 'primary',
-        icon: icon('chip', 'w-6 h-6'),
         className: 'p-6'
       })}
       ${Card({
         title: i18n.t('hero.feature2.title'),
         description: i18n.t('hero.feature2.description'),
         variant: 'secondary',
-        icon: icon('bolt', 'w-6 h-6'),
         className: 'p-6'
       })}
       ${Card({
         title: i18n.t('hero.feature3.title'),
         description: i18n.t('hero.feature3.description'),
         variant: 'retro',
-        icon: icon('grid', 'w-6 h-6'),
         className: 'p-6'
       })}
     </div>

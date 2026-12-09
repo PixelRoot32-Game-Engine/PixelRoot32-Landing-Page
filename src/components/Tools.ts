@@ -15,53 +15,47 @@ export function Tools(): string {
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
       <!-- Sprite Compiler -->
-      <div class="space-y-6">
-        <div class="aspect-video bg-background border-4 border-border-ui shadow-block flex items-center justify-center relative group overflow-hidden cursor-pointer" data-tool-image="sprite-compiler">
-          <img src="/tools/sprite-compiler.webp" alt="PixelRoot32 Sprite Compiler" class="absolute inset-0 w-full h-full object-cover" style="object-position: top left;" />
-          <div class="absolute inset-0 bg-primary/5 group-hover:bg-transparent transition-colors"></div>
-          <div class="absolute bottom-4 right-4 bg-secondary text-background px-2 py-1 text-[10px] font-mono font-bold uppercase z-10">
-            ${i18n.t('tools.available')}
-          </div>
-        </div>
-        <div class="text-left px-4">
-          <h3 class="text-xl font-bold mb-2">${i18n.t('tools.sprite_compiler.title')}</h3>
-          <p class="text-text-muted text-sm mb-4">${i18n.t('tools.sprite_compiler.description')}</p>
-          <div class="flex items-center gap-4">
-            <a href="https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Sprite-Sheet-Compiler" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-surface border-2 border-border-ui hover:border-secondary transition-colors shadow-block hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-block-hover text-xs font-mono font-bold uppercase tracking-wider group/btn">
-              <span class="group-hover/btn:text-secondary transition-colors">${i18n.t('tools.view')}</span>
-              <span class="text-text-muted group-hover/btn:text-secondary transition-colors">${icon('arrowRight', 'w-3 h-3')}</span>
-            </a>
-            <div class="flex items-center gap-2 text-[10px] text-text-muted font-mono uppercase tracking-wider">
-              <span>${i18n.t('tools.by')}</span>
-              <span class="w-1 h-1 rounded-full bg-border-ui"></span>
-              <span>GitHub</span>
+      <div class="bg-surface border-2 border-border-ui shadow-block">
+        <div class="h-1 bg-primary" aria-hidden="true"></div>
+        <div class="p-6">
+          <div class="aspect-video bg-background border-2 border-border-ui flex items-center justify-center relative group overflow-hidden cursor-pointer" data-tool-image="sprite-compiler">
+            <img src="/tools/sprite-compiler.webp" alt="PixelRoot32 Sprite Compiler" class="absolute inset-0 w-full h-full object-cover" style="object-position: top left;" />
+            <div class="absolute inset-0 bg-primary/5 group-hover:bg-transparent transition-colors"></div>
+            <div class="absolute bottom-4 right-4 bg-secondary text-background px-2 py-1 text-[10px] font-mono font-bold uppercase z-10">
+              ${i18n.t('tools.available')}
             </div>
+          </div>
+          <div class="text-left pt-6">
+            <h3 class="text-xl font-bold mb-2">${i18n.t('tools.sprite_compiler.title')}</h3>
+            <p class="text-text-muted text-sm mb-4">${i18n.t('tools.sprite_compiler.description')}</p>
+            <a href="https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Sprite-Sheet-Compiler" target="_blank" class="inline-flex w-fit items-center gap-2 font-mono text-sm font-bold text-secondary hover:text-text-high transition-colors group/btn">
+              <span>${i18n.t('tools.view')}</span>
+              <span>${icon('arrowRight', 'w-3 h-3')}</span>
+            </a>
+            <p class="mt-2 text-[10px] text-text-muted font-mono uppercase tracking-widest">${i18n.t('tools.by')}</p>
           </div>
         </div>
       </div>
 
       <!-- Tilemap Editor -->
-      <div class="space-y-6">
-        <div class="aspect-video bg-background border-4 border-border-ui shadow-block flex items-center justify-center relative group overflow-hidden cursor-pointer" data-tool-image="tilemap-editor">
-          <img src="/tools/tilemap-editor.webp" alt="PixelRoot32 Tilemap Editor" class="absolute inset-0 w-full h-full object-cover grayscale-[0.2]" style="object-position: top left;" />
-          <div class="absolute inset-0 bg-background/30 group-hover:bg-background/10 transition-colors"></div>
-          <div class="absolute bottom-4 right-4 bg-secondary text-background px-2 py-1 text-[10px] font-mono font-bold uppercase z-10">
-            ${i18n.t('tools.available')}
-          </div>
-        </div>
-        <div class="text-left px-4">
-          <h3 class="text-xl font-bold mb-2">${i18n.t('tools.tilemap_editor.title')}</h3>
-          <p class="text-text-muted text-sm mb-4">${i18n.t('tools.tilemap_editor.description')}</p>
-          <div class="flex items-center gap-4">
-            <a href="https://pixelroot32.com" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-surface border-2 border-border-ui hover:border-retro transition-colors shadow-block hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-block-hover text-xs font-mono font-bold uppercase tracking-wider group/btn">
-              <span class="group-hover/btn:text-retro transition-colors">${i18n.t('tools.learn_more')}</span>
-              <span class="text-text-muted group-hover/btn:text-retro transition-colors">${icon('arrowRight', 'w-3 h-3')}</span>
-            </a>
-            <div class="flex items-center gap-2 text-[10px] text-text-muted font-mono uppercase tracking-wider">
-              <span>${i18n.t('tools.by')}</span>
-              <span class="w-1 h-1 rounded-full bg-border-ui"></span>
-              <span>PixelRoot32</span>
+      <div class="bg-surface border-2 border-border-ui shadow-block">
+        <div class="h-1 bg-retro" aria-hidden="true"></div>
+        <div class="p-6">
+          <div class="aspect-video bg-background border-2 border-border-ui flex items-center justify-center relative group overflow-hidden cursor-pointer" data-tool-image="tilemap-editor">
+            <img src="/tools/tilemap-editor.webp" alt="PixelRoot32 Tilemap Editor" class="absolute inset-0 w-full h-full object-cover grayscale-[0.2]" style="object-position: top left;" />
+            <div class="absolute inset-0 bg-background/30 group-hover:bg-background/10 transition-colors"></div>
+            <div class="absolute bottom-4 right-4 bg-secondary text-background px-2 py-1 text-[10px] font-mono font-bold uppercase z-10">
+              ${i18n.t('tools.available')}
             </div>
+          </div>
+          <div class="text-left pt-6">
+            <h3 class="text-xl font-bold mb-2">${i18n.t('tools.tilemap_editor.title')}</h3>
+            <p class="text-text-muted text-sm mb-4">${i18n.t('tools.tilemap_editor.description')}</p>
+            <a href="https://pixelroot32.com" target="_blank" class="inline-flex w-fit items-center gap-2 font-mono text-sm font-bold text-retro hover:text-text-high transition-colors group/btn">
+              <span>${i18n.t('tools.learn_more')}</span>
+              <span>${icon('arrowRight', 'w-3 h-3')}</span>
+            </a>
+            <p class="mt-2 text-[10px] text-text-muted font-mono uppercase tracking-widest">${i18n.t('tools.by')}</p>
           </div>
         </div>
       </div>
