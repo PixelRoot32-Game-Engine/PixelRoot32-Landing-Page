@@ -3,7 +3,7 @@
  * Live code example section showing the API in action
  */
 import { i18n } from '../i18n';
-import { icon } from '../icons';
+import { icon } from 'pixelroot32-components-landing-page';
 
 export function CodeBlock(): string {
   return `<section id="code" class="py-24 relative overflow-hidden">

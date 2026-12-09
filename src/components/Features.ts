@@ -19,7 +19,7 @@
  */
 import { i18n } from '../i18n';
 import { Card } from 'pixelroot32-components-landing-page';
-import { icon } from '../icons';
+import { icon } from 'pixelroot32-components-landing-page';
 
 const DOCS_URL = 'https://docs.pixelroot32.org';
 

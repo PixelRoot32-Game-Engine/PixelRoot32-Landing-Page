@@ -3,7 +3,7 @@
  * Showcase section for PixelRoot32 developer tools
  */
 import { i18n } from '../i18n';
-import { icon } from '../icons';
+import { icon } from 'pixelroot32-components-landing-page';
 
 export function Tools(): string {
   return `<section id="tools" class="py-24 bg-surface/30 border-y-2 border-border-ui">

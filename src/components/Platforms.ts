@@ -3,7 +3,7 @@
  * Comparison table showing supported platforms and their capabilities
  */
 import { i18n } from '../i18n';
-import { icon } from '../icons';
+import { icon } from 'pixelroot32-components-landing-page';
 
 const mark = (supported: boolean): string => `
   <span class="inline-flex items-center justify-center w-6 h-6 bg-panel border-2 border-border-ui ${supported ? 'text-secondary' : 'text-border-ui'}">

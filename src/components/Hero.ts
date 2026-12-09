@@ -3,8 +3,7 @@
  * Main hero section with tagline, value proposition, and primary CTAs
  */
 import { i18n } from '../i18n';
-import { Button, Card } from 'pixelroot32-components-landing-page';
-import { icon } from '../icons';
+import { Button, Card, icon } from 'pixelroot32-components-landing-page';
 
 export function Hero(): string {
   return `<main class="pt-32 pb-16 lg:pt-48 lg:pb-32 relative overflow-hidden">
