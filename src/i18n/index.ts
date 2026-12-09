@@ -183,6 +183,8 @@ export const i18n = new I18nStore({
     'platforms.table.cores': 'Cores',
     'platforms.table.scalar': 'Scalar',
     'platforms.table.audio': 'Audio',
+    'platforms.table.yes': 'yes',
+    'platforms.table.no': 'no',
     'platforms.note': 'FPU = Floating Point Unit. Fixed16 = 16.16 fixed-point arithmetic for platforms without FPU. All ESP32 variants support I2S audio. Monochrome OLED displays (SSD1306, SH1106) supported via u8g2.',
     
     // Modular
@@ -329,6 +331,8 @@ export const i18n = new I18nStore({
     'platforms.table.cores': 'Núcleos',
     'platforms.table.scalar': 'Scalar',
     'platforms.table.audio': 'Audio',
+    'platforms.table.yes': 'sí',
+    'platforms.table.no': 'no',
     'platforms.note': 'FPU = Unidad de Punto Flotante. Fixed16 = Aritmética de punto fijo 16.16 para plataformas sin FPU. Todas las variantes ESP32 soportan audio I2S. Displays OLED monocromo (SSD1306, SH1106) vía u8g2.',
     
     // Modular

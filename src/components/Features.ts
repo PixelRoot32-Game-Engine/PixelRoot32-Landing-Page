@@ -18,29 +18,36 @@
  * part of the engine.
  */
 import { i18n } from '../i18n';
-import { Card } from 'pixelroot32-components-landing-page';
-import { icon } from 'pixelroot32-components-landing-page';
+import { Button, Card, SectionHeader, icon } from 'pixelroot32-components-landing-page';
 
 const DOCS_URL = 'https://docs.pixelroot32.org';
 
 export function Features(): string {
-  return `<section id="features" class="py-24 bg-surface/30 border-y-2 border-border-ui">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="mb-16 text-center">
-      <h2 class="font-display font-bold text-3xl lg:text-5xl mb-4 tracking-tight">${i18n.t('features.title')}</h2>
-      <p class="text-text-muted text-lg max-w-2xl mx-auto">${i18n.t('features.subtitle')}</p>
-    </div>
+  // `features.more` ships with a `→` inside a mono label, and JetBrains Mono has
+  // no arrow (AGENTS.md §6.5): drop the character and let the shared glyph carry
+  // it. Resolved per render, not at module scope, so a language switch re-reads it.
+  const moreLabel = i18n.t('features.more').replace('\u2192', '').trim();
+
+  return `<section id="features" class="py-24 bg-surface/30">
+  <div class="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-16">
+    ${SectionHeader({
+      title: i18n.t('features.title'),
+      deck: i18n.t('features.subtitle'),
+      size: 'lg',
+      className: 'mb-20'
+    })}
 
     <!-- auto-rows-fr: grid rows size independently, so without it the row
-         holding the longest description stands taller than the other. -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-6 mb-6">
+         holding the longest description stands taller than the other.
+         32px gaps both axes (board: cards at x 64/512/960, rows at y 1601/1833). -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-8 mb-16">
       <!-- 1. Memory floor first: "will it fit?" disqualifies every other engine
            on this class of hardware, so it has to be the first answer. -->
       ${Card({
         title: i18n.t('features.memory.title'),
         description: i18n.t('features.memory.description'),
         variant: 'primary',
-        icon: icon('chip', 'w-6 h-6')
+        icon: icon('cpu', 'w-6 h-6')
       })}
 
       <!-- 2. Workflow second: a reader who accepts the memory budget immediately
@@ -49,7 +56,7 @@ export function Features(): string {
         title: i18n.t('features.native.title'),
         description: i18n.t('features.native.description'),
         variant: 'retro',
-        icon: icon('monitor', 'w-6 h-6')
+        icon: icon('device-desktop', 'w-6 h-6')
       })}
 
       <!-- 3. Audio leads the subsystem cards: the latency figure is the one
@@ -58,7 +65,7 @@ export function Features(): string {
         title: i18n.t('features.audio.title'),
         description: i18n.t('features.audio.description'),
         variant: 'secondary',
-        icon: icon('speaker', 'w-6 h-6')
+        icon: icon('volume', 'w-6 h-6')
       })}
 
       <!-- 4. Physics after audio: both are fixed-step simulation problems, so
@@ -76,7 +83,7 @@ export function Features(): string {
         title: i18n.t('features.persistence.title'),
         description: i18n.t('features.persistence.description'),
         variant: 'retro',
-        icon: icon('save', 'w-6 h-6')
+        icon: icon('device-floppy', 'w-6 h-6')
       })}
 
       <!-- 6. Networking last: it is the most unusual capability here, and it
@@ -85,14 +92,22 @@ export function Features(): string {
         title: i18n.t('features.networking.title'),
         description: i18n.t('features.networking.description'),
         variant: 'secondary',
-        icon: icon('signal', 'w-6 h-6')
+        icon: icon('broadcast', 'w-6 h-6')
       })}
     </div>
 
     <div class="text-center">
-      <a href="${DOCS_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-surface border-2 border-border-ui hover:border-primary transition-colors shadow-block font-mono font-bold text-sm">
-        ${i18n.t('features.more')}
-      </a>
+      ${Button({
+        label: `${moreLabel}${icon('arrow-right', 'w-4 h-4')}`,
+        variant: 'outline',
+        size: 'sm',
+        // 280x48 reference link (board y 2097, 14px mono, mixed case). `bg-surface!`
+        // forces the L1 fill over the outline preset's canvas; `normal-case` and
+        // `text-[14px]!` beat the component's uppercase 13px label.
+        className: 'w-[280px] h-12 gap-2 bg-surface! normal-case! text-[14px]!',
+        href: DOCS_URL,
+        target: '_blank'
+      })}
     </div>
   </div>
 </section>`;

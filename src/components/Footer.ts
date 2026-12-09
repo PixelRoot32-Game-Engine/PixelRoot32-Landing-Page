@@ -3,10 +3,11 @@ import { Footer as SharedFooter } from 'pixelroot32-components-landing-page';
 
 export function Footer(): string {
   return SharedFooter({
-    logoUrl: '/logo_v2.png',
+    logoUrl: '/logo.png',
     logoAlt: 'PixelRoot32 Logo',
-    title: 'PIXELROOT32',
-    subtitle: 'Game Engine',
+    logoVariant: 'engine',
+    layout: 'landing',
+    title: '',
     socialLinks: [
       { label: i18n.t('footer.social.github'), href: 'https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Game-Engine' },
       { label: i18n.t('footer.social.discord'), href: 'https://discord.gg/ytduYfr8' }

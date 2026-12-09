@@ -10,19 +10,23 @@ export function LanguageSwitcher(): string {
 
 function mountSwitcher(switcherContainer: Element): void {
   const currentLang = i18n.getLanguage();
+  // Two 36×30 cells, 1px #888888 border, radius 0 (`DS / 09`, Engine `01 Nav`):
+  // active = retro fill + black label, idle = L1 surface + 888 label, 10px mono.
+  const cellClass = 'inline-flex h-[30px] w-9 items-center justify-center border border-border-ui text-[10px] font-mono font-bold uppercase transition-colors';
+  const cellTone = (active: boolean) => active ? 'bg-retro text-black' : 'bg-surface text-border-ui hover:text-text-high';
   switcherContainer.innerHTML = `
-    <div class="flex items-center bg-panel border-2 border-border-ui p-1">
+    <div class="flex items-center gap-1">
       <button 
         type="button"
         data-lang="en" 
-        class="px-3 py-1 text-xs font-mono font-bold uppercase transition-colors ${currentLang === 'en' ? 'bg-retro text-black' : 'text-text-muted hover:text-text-high'}"
+        class="${cellClass} ${cellTone(currentLang === 'en')}"
       >
         EN
       </button>
       <button 
         type="button"
         data-lang="es" 
-        class="px-3 py-1 text-xs font-mono font-bold uppercase transition-colors ${currentLang === 'es' ? 'bg-retro text-black' : 'text-text-muted hover:text-text-high'}"
+        class="${cellClass} ${cellTone(currentLang === 'es')}"
       >
         ES
       </button>
