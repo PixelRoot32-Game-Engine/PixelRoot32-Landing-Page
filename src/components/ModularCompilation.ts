@@ -8,7 +8,7 @@ export function ModularCompilation(): string {
   return `<section id="modular" class="py-24 relative overflow-hidden">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="mb-16 text-center">
-      <h2 class="text-3xl lg:text-5xl font-black mb-4 tracking-tight">${i18n.t('modular.title')}</h2>
+      <h2 class="font-display font-bold text-3xl lg:text-5xl mb-4 tracking-tight">${i18n.t('modular.title')}</h2>
       <p class="text-text-muted text-lg max-w-2xl mx-auto">${i18n.t('modular.subtitle')}</p>
     </div>
 
@@ -79,15 +79,15 @@ export function ModularCompilation(): string {
 
       <!-- Benefits -->
       <div class="space-y-6">
-        <div class="bg-background border-2 border-border-ui p-6 shadow-block">
+        <div class="bg-surface border-2 border-border-ui p-6 shadow-block">
           <h3 class="text-xl font-bold mb-3 text-primary">${i18n.t('modular.benefit1.title')}</h3>
           <p class="text-text-muted text-sm">${i18n.t('modular.benefit1.description')}</p>
         </div>
-        <div class="bg-background border-2 border-border-ui p-6 shadow-block">
+        <div class="bg-surface border-2 border-border-ui p-6 shadow-block">
           <h3 class="text-xl font-bold mb-3 text-secondary">${i18n.t('modular.benefit2.title')}</h3>
           <p class="text-text-muted text-sm">${i18n.t('modular.benefit2.description')}</p>
         </div>
-        <div class="bg-background border-2 border-border-ui p-6 shadow-block">
+        <div class="bg-surface border-2 border-border-ui p-6 shadow-block">
           <h3 class="text-xl font-bold mb-3 text-retro">${i18n.t('modular.benefit3.title')}</h3>
           <p class="text-text-muted text-sm">${i18n.t('modular.benefit3.description')}</p>
         </div>

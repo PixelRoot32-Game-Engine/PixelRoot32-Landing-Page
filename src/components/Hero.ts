@@ -4,6 +4,7 @@
  */
 import { i18n } from '../i18n';
 import { Button, Card } from 'pixelroot32-components-landing-page';
+import { icon } from '../icons';
 
 export function Hero(): string {
   return `<main class="pt-32 pb-16 lg:pt-48 lg:pb-32 relative overflow-hidden">
@@ -13,15 +14,12 @@ export function Hero(): string {
   </div>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/10 border border-secondary/20 text-secondary text-xs font-mono mb-8">
-      <span class="relative flex h-2 w-2">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
-      </span>
+    <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-panel border-2 border-border-ui text-text-muted text-xs font-mono mb-8">
+      <span class="w-2 h-2 bg-retro" aria-hidden="true"></span>
       <span id="hero-version">${i18n.t('hero.version')}</span>
     </div>
     
-    <h1 class="text-5xl lg:text-7xl font-black mb-6 tracking-tight leading-tight">
+    <h1 class="font-display font-bold text-5xl lg:text-7xl mb-6 leading-tight">
       ${i18n.t('hero.title')}
     </h1>
     
@@ -52,18 +50,21 @@ export function Hero(): string {
         title: i18n.t('hero.feature1.title'),
         description: i18n.t('hero.feature1.description'),
         variant: 'primary',
+        icon: icon('chip', 'w-6 h-6'),
         className: 'p-6'
       })}
       ${Card({
         title: i18n.t('hero.feature2.title'),
         description: i18n.t('hero.feature2.description'),
         variant: 'secondary',
+        icon: icon('bolt', 'w-6 h-6'),
         className: 'p-6'
       })}
       ${Card({
         title: i18n.t('hero.feature3.title'),
         description: i18n.t('hero.feature3.description'),
         variant: 'retro',
+        icon: icon('grid', 'w-6 h-6'),
         className: 'p-6'
       })}
     </div>

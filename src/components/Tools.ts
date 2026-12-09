@@ -3,12 +3,13 @@
  * Showcase section for PixelRoot32 developer tools
  */
 import { i18n } from '../i18n';
+import { icon } from '../icons';
 
 export function Tools(): string {
-  return `<section id="tools" class="py-24 bg-surface/30 border-y border-border-ui">
+  return `<section id="tools" class="py-24 bg-surface/30 border-y-2 border-border-ui">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="mb-16 text-center">
-      <h2 class="text-3xl lg:text-5xl font-black mb-4 tracking-tight">${i18n.t('tools.title')}</h2>
+      <h2 class="font-display font-bold text-3xl lg:text-5xl mb-4 tracking-tight">${i18n.t('tools.title')}</h2>
       <p class="text-text-muted text-lg max-w-2xl mx-auto">${i18n.t('tools.subtitle')}</p>
     </div>
 
@@ -18,17 +19,17 @@ export function Tools(): string {
         <div class="aspect-video bg-background border-4 border-border-ui shadow-block flex items-center justify-center relative group overflow-hidden cursor-pointer" data-tool-image="sprite-compiler">
           <img src="/tools/sprite-compiler.webp" alt="PixelRoot32 Sprite Compiler" class="absolute inset-0 w-full h-full object-cover" style="object-position: top left;" />
           <div class="absolute inset-0 bg-primary/5 group-hover:bg-transparent transition-colors"></div>
-          <div class="absolute bottom-4 right-4 bg-secondary text-background px-2 py-1 text-[10px] font-bold z-10">
+          <div class="absolute bottom-4 right-4 bg-secondary text-background px-2 py-1 text-[10px] font-mono font-bold uppercase z-10">
             ${i18n.t('tools.available')}
           </div>
         </div>
         <div class="text-left px-4">
-          <h3 class="text-xl font-bold mb-2 italic">${i18n.t('tools.sprite_compiler.title')}</h3>
+          <h3 class="text-xl font-bold mb-2">${i18n.t('tools.sprite_compiler.title')}</h3>
           <p class="text-text-muted text-sm mb-4">${i18n.t('tools.sprite_compiler.description')}</p>
           <div class="flex items-center gap-4">
-            <a href="https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Sprite-Sheet-Compiler" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-surface border-2 border-border-ui hover:border-secondary transition-all shadow-block hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-block-hover text-xs font-mono font-bold group/btn">
+            <a href="https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Sprite-Sheet-Compiler" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-surface border-2 border-border-ui hover:border-secondary transition-colors shadow-block hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-block-hover text-xs font-mono font-bold uppercase tracking-wider group/btn">
               <span class="group-hover/btn:text-secondary transition-colors">${i18n.t('tools.view')}</span>
-              <svg class="w-3 h-3 text-text-muted group-hover/btn:text-secondary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+              <span class="text-text-muted group-hover/btn:text-secondary transition-colors">${icon('arrowRight', 'w-3 h-3')}</span>
             </a>
             <div class="flex items-center gap-2 text-[10px] text-text-muted font-mono uppercase tracking-wider">
               <span>${i18n.t('tools.by')}</span>
@@ -44,17 +45,17 @@ export function Tools(): string {
         <div class="aspect-video bg-background border-4 border-border-ui shadow-block flex items-center justify-center relative group overflow-hidden cursor-pointer" data-tool-image="tilemap-editor">
           <img src="/tools/tilemap-editor.webp" alt="PixelRoot32 Tilemap Editor" class="absolute inset-0 w-full h-full object-cover grayscale-[0.2]" style="object-position: top left;" />
           <div class="absolute inset-0 bg-background/30 group-hover:bg-background/10 transition-colors"></div>
-          <div class="absolute bottom-4 right-4 bg-secondary text-background px-2 py-1 text-[10px] font-bold z-10">
+          <div class="absolute bottom-4 right-4 bg-secondary text-background px-2 py-1 text-[10px] font-mono font-bold uppercase z-10">
             ${i18n.t('tools.available')}
           </div>
         </div>
         <div class="text-left px-4">
-          <h3 class="text-xl font-bold mb-2 italic">${i18n.t('tools.tilemap_editor.title')}</h3>
+          <h3 class="text-xl font-bold mb-2">${i18n.t('tools.tilemap_editor.title')}</h3>
           <p class="text-text-muted text-sm mb-4">${i18n.t('tools.tilemap_editor.description')}</p>
           <div class="flex items-center gap-4">
-            <a href="https://pixelroot32.com" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-surface border-2 border-border-ui hover:border-retro transition-all shadow-block hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-block-hover text-xs font-mono font-bold group/btn">
+            <a href="https://pixelroot32.com" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-surface border-2 border-border-ui hover:border-retro transition-colors shadow-block hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-block-hover text-xs font-mono font-bold uppercase tracking-wider group/btn">
               <span class="group-hover/btn:text-retro transition-colors">${i18n.t('tools.learn_more')}</span>
-              <svg class="w-3 h-3 text-text-muted group-hover/btn:text-retro transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+              <span class="text-text-muted group-hover/btn:text-retro transition-colors">${icon('arrowRight', 'w-3 h-3')}</span>
             </a>
             <div class="flex items-center gap-2 text-[10px] text-text-muted font-mono uppercase tracking-wider">
               <span>${i18n.t('tools.by')}</span>
@@ -69,7 +70,7 @@ export function Tools(): string {
 
   <!-- Image Modal: same full-screen split as the sample viewer, so the copy
        never sits on top of the screenshot. -->
-  <div id="tool-image-modal" class="fixed inset-0 z-[100] hidden bg-background/95 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="tool-image-modal-title">
+  <div id="tool-image-modal" class="fixed inset-0 z-[100] hidden bg-background/95" role="dialog" aria-modal="true" aria-labelledby="tool-image-modal-title">
     <button id="tool-image-modal-close" class="fixed top-4 right-4 z-[102] w-12 h-12 bg-surface border-2 border-border-ui hover:border-primary transition-all shadow-block flex items-center justify-center group">
       <svg class="w-6 h-6 text-text-muted group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -82,7 +83,7 @@ export function Tools(): string {
       </div>
 
       <aside class="shrink-0 w-full lg:w-[380px] xl:w-[440px] max-h-[45vh] lg:max-h-none overflow-y-auto bg-surface border-t-2 lg:border-t-0 lg:border-l-2 border-border-ui p-6 lg:p-8">
-        <span id="tool-image-modal-badge" class="inline-block px-2 py-1 text-[10px] font-bold mb-4">
+        <span id="tool-image-modal-badge" class="inline-block rounded-full border-2 border-border-ui px-2 py-1 text-[10px] font-mono font-bold uppercase mb-4">
           <span id="tool-image-modal-badge-text"></span>
         </span>
         <h3 id="tool-image-modal-title" class="text-2xl font-bold mb-3"></h3>
@@ -167,7 +168,7 @@ export function initToolsImageModal(container: HTMLElement = document.body): voi
     modalBadgeText.textContent = tool.badge;
     
     // Update badge colors
-    modalBadge.className = 'inline-block px-2 py-1 text-[10px] font-bold mb-4';
+    modalBadge.className = 'inline-block rounded-full border-2 border-border-ui px-2 py-1 text-[10px] font-mono font-bold uppercase mb-4';
     modalBadgeText.className = '';
     modalTitle.className = 'text-2xl font-bold mb-3';
     modalLink.className = 'font-mono transition-colors hover:text-primary';
@@ -178,16 +179,16 @@ export function initToolsImageModal(container: HTMLElement = document.body): voi
     modalLink.href = tool.link;
     modalLink.innerHTML = `
       <span>${tool.linkText || i18n.t('tools.view')}</span>
-      <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+      <span>${icon('arrowRight', 'w-3 h-3')}</span>
     `;
     
     if (tool.badgeColor === 'retro') {
       modalBadge.classList.add('bg-retro', 'text-background');
       modalTitle.classList.add('text-text-muted');
-      modalLink.className = 'inline-flex items-center gap-2 px-4 py-2 bg-surface border-2 border-border-ui hover:border-retro transition-all shadow-block hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-block-hover text-xs font-mono font-bold';
+      modalLink.className = 'inline-flex items-center gap-2 px-4 py-2 bg-surface border-2 border-border-ui hover:border-retro transition-colors shadow-block hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-block-hover text-xs font-mono font-bold uppercase tracking-wider';
     } else {
       modalBadge.classList.add('bg-secondary', 'text-background');
-      modalLink.className = 'inline-flex items-center gap-2 px-4 py-2 bg-surface border-2 border-border-ui hover:border-secondary transition-all shadow-block hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-block-hover text-xs font-mono font-bold';
+      modalLink.className = 'inline-flex items-center gap-2 px-4 py-2 bg-surface border-2 border-border-ui hover:border-secondary transition-colors shadow-block hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-block-hover text-xs font-mono font-bold uppercase tracking-wider';
     }
 
     // Show modal - ensure it's in body and has correct classes

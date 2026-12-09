@@ -14,15 +14,15 @@ const DEMOS_REPO_URL = 'https://github.com/PixelRoot32-Game-Engine/PixelRoot32-D
 const ACCENTS = {
   primary: {
     border: 'hover:border-primary',
-    badge: 'bg-primary/20 border-primary/30',
+    badge: 'bg-panel border-border-ui',
     badgeText: 'text-primary',
-    badgeSolid: 'bg-primary text-background',
+    badgeSolid: 'bg-primary text-white',
     title: 'group-hover:text-primary',
     link: 'hover:text-primary',
   },
   secondary: {
     border: 'hover:border-secondary',
-    badge: 'bg-secondary/20 border-secondary/30',
+    badge: 'bg-panel border-border-ui',
     badgeText: 'text-secondary',
     badgeSolid: 'bg-secondary text-background',
     title: 'group-hover:text-secondary',
@@ -30,7 +30,7 @@ const ACCENTS = {
   },
   retro: {
     border: 'hover:border-retro',
-    badge: 'bg-retro/20 border-retro/30',
+    badge: 'bg-panel border-border-ui',
     badgeText: 'text-retro',
     badgeSolid: 'bg-retro text-background',
     title: 'group-hover:text-retro',
@@ -111,14 +111,14 @@ function projectCard(project: Project): string {
   return `<div class="group cursor-pointer">
         <div class="bg-surface border-2 border-border-ui ${accent.border} transition-all shadow-block hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-block-hover overflow-hidden relative aspect-square" data-builtwith-project="${project.slug}" role="button" tabindex="0" aria-label="${i18n.t(project.key)}">
           <img src="${project.image}" alt="${project.alt}" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
-          <div class="absolute top-2 right-2 ${accent.badge} backdrop-blur-sm px-2 py-1 rounded border">
+          <div class="absolute top-2 right-2 ${accent.badge} px-2 py-1 rounded-full border-2">
             <span class="text-[10px] font-mono font-bold ${accent.badgeText} uppercase">ESP32</span>
           </div>
-          <div class="absolute bottom-0 left-0 right-0 h-44 p-6 flex flex-col overflow-hidden bg-background/80 backdrop-blur-[2px]">
+          <div class="absolute bottom-0 left-0 right-0 h-44 p-6 flex flex-col overflow-hidden bg-background/85">
             <h3 class="text-xl font-bold mb-2 line-clamp-1 ${accent.title} transition-colors">${i18n.t(project.key)}</h3>
             <p class="text-sm text-text-muted line-clamp-3">${i18n.t(`${project.key}.description`)}</p>
             <div class="mt-auto pt-4 flex items-center gap-2 text-xs text-text-muted">
-              <span class="font-mono">${i18n.t('builtwith.by')}</span>
+              <span class="font-mono uppercase tracking-wider">${i18n.t('builtwith.by')}</span>
               <span>•</span>
               <a href="${DEMOS_REPO_URL}/tree/main/${project.category}/${project.slug}" target="_blank" rel="noopener noreferrer" class="${accent.link} transition-colors font-mono">${i18n.t('builtwith.view')}</a>
             </div>
@@ -128,10 +128,10 @@ function projectCard(project: Project): string {
 }
 
 export function BuiltWith(): string {
-  return `<section id="built-with" class="py-24 bg-surface/30 border-y border-border-ui">
+  return `<section id="built-with" class="py-24 bg-surface/30 border-y-2 border-border-ui">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="mb-16 text-center">
-      <h2 class="text-3xl lg:text-5xl font-black mb-4 tracking-tight">${i18n.t('builtwith.title')}</h2>
+      <h2 class="font-display font-bold text-3xl lg:text-5xl mb-4 tracking-tight">${i18n.t('builtwith.title')}</h2>
       <p class="text-text-muted text-lg max-w-2xl mx-auto">${i18n.t('builtwith.subtitle')}</p>
     </div>
 
@@ -140,7 +140,7 @@ export function BuiltWith(): string {
     </div>
 
     <div class="mt-12 text-center">
-      <a href="${DEMOS_REPO_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-surface border-2 border-border-ui hover:border-primary transition-all font-mono font-bold text-sm">
+      <a href="${DEMOS_REPO_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-surface border-2 border-border-ui hover:border-primary transition-colors shadow-block font-mono font-bold uppercase tracking-wider text-sm">
         ${i18n.t('builtwith.more_samples')}
       </a>
     </div>
@@ -150,7 +150,7 @@ export function BuiltWith(): string {
        Full screen on purpose: the old centred dialog laid the description over
        the screenshot and both ended up squeezed. Here the image gets the stage
        and the copy gets a panel of its own; below the lg breakpoint they stack. -->
-  <div id="builtwith-image-modal" class="fixed inset-0 z-[100] hidden bg-background/95 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="builtwith-image-modal-title">
+  <div id="builtwith-image-modal" class="fixed inset-0 z-[100] hidden bg-background/95" role="dialog" aria-modal="true" aria-labelledby="builtwith-image-modal-title">
     <button id="builtwith-image-modal-close" class="fixed top-4 right-4 z-[102] w-12 h-12 bg-surface border-2 border-border-ui hover:border-primary transition-all shadow-block flex items-center justify-center group">
       <svg class="w-6 h-6 text-text-muted group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -163,7 +163,7 @@ export function BuiltWith(): string {
       </div>
 
       <aside class="shrink-0 w-full lg:w-[380px] xl:w-[440px] max-h-[45vh] lg:max-h-none overflow-y-auto bg-surface border-t-2 lg:border-t-0 lg:border-l-2 border-border-ui p-6 lg:p-8">
-        <span id="builtwith-image-modal-badge" class="inline-block px-2 py-1 text-[10px] font-bold mb-4">ESP32</span>
+        <span id="builtwith-image-modal-badge" class="inline-block rounded-full border-2 border-border-ui px-2 py-1 text-[10px] font-mono font-bold uppercase mb-4">ESP32</span>
         <h3 id="builtwith-image-modal-title" class="text-2xl font-bold mb-3"></h3>
         <p id="builtwith-image-modal-description" class="text-sm text-text-muted mb-6"></p>
         <div class="flex items-center gap-2 text-xs text-text-muted">
@@ -224,7 +224,7 @@ export function initBuiltWithImageModal(container: HTMLElement = document.body):
     modalTitle.textContent = i18n.t(project.key);
     modalDescription.textContent = i18n.t(`${project.key}.description`);
 
-    modalBadge.className = `inline-block px-2 py-1 text-[10px] font-bold mb-4 ${accent.badgeSolid}`;
+    modalBadge.className = `inline-block rounded-full border-2 border-transparent px-2 py-1 text-[10px] font-mono font-bold uppercase mb-4 ${accent.badgeSolid}`;
     modalLink.className = `font-mono transition-colors ${accent.link}`;
     modalLink.href = `${DEMOS_REPO_URL}/tree/main/${project.category}/${project.slug}`;
 

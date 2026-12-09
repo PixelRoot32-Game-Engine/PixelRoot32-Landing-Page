@@ -8,7 +8,7 @@ import { Button } from 'pixelroot32-components-landing-page';
 export function CTA(): string {
   return `<section class="py-24">
   <div class="max-w-4xl mx-auto px-4 text-center">
-    <h2 class="text-4xl lg:text-6xl font-black mb-8 tracking-tight">${i18n.t('cta.title')}</h2>
+    <h2 class="font-display font-bold text-4xl lg:text-6xl mb-8 tracking-tight">${i18n.t('cta.title')}</h2>
     <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
       ${Button({
         label: i18n.t('cta.cta1'),
