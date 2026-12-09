@@ -8,22 +8,55 @@
  * rule per row. Composition comes from the source (`w-full` table, centred header),
  * finish from the board.
  *
- * Deliberate deviation from the source component: the FPU cell writes `yes` / `no`
- * in 13px mono, as the board draws it, instead of the source's 24px panel well with
- * the check/cross glyph. Both words come from `platforms.table.yes` /
- * `platforms.table.no`, so the ES page does not leak English.
+ * The FPU cell writes `yes` / `no` in 13px mono, as the board draws it, and the board
+ * colours the word: `yes` in `#59B459`, `no` in `#888888`. The tone lives on the cell
+ * alone — a `text-text-muted` on the shared class would win by stylesheet order and
+ * grey the word out, which is what shipped until session 19. Both words come from
+ * `platforms.table.yes` / `platforms.table.no`, so the ES page does not leak English.
  */
 import { i18n } from '../i18n';
 import { SectionHeader } from 'pixelroot32-components-landing-page';
 
 const NAME_CELL = 'px-4 align-middle text-[14px] font-medium text-white';
-const VALUE_CELL = 'px-4 text-center align-middle font-mono text-[13px] text-text-muted';
+const VALUE_CELL = 'px-4 text-center align-middle font-mono text-[13px]';
+const MUTED = 'text-text-muted';
+const YES = 'text-status-available';
+const NO = 'text-status-unsupported';
 const HEAD_CELL = 'px-4 align-middle font-mono text-[11px] font-bold uppercase tracking-wider text-white';
+
+interface PlatformRow {
+  name: string;
+  fpu: 'yes' | 'no';
+  cores: string;
+  scalar: string;
+  audio: string;
+}
+
+const ROWS: PlatformRow[] = [
+  { name: 'ESP32 Classic', fpu: 'yes', cores: '2', scalar: 'Float', audio: 'DAC + I2S' },
+  { name: 'ESP32-S3', fpu: 'yes', cores: '2', scalar: 'Float', audio: 'I2S' },
+  { name: 'ESP32-C3', fpu: 'no', cores: '1', scalar: 'Fixed16', audio: 'I2S' },
+  { name: 'ESP32-S2', fpu: 'no', cores: '1', scalar: 'Fixed16', audio: 'I2S' },
+  { name: 'ESP32-C6', fpu: 'no', cores: '1', scalar: 'Fixed16', audio: 'I2S' },
+  { name: 'Native (PC)', fpu: 'yes', cores: 'N', scalar: 'Float', audio: 'SDL2' }
+];
 
 export function Platforms(): string {
   // Resolved per render, not at module scope, so a language switch re-reads them.
   const yes = i18n.t('platforms.table.yes');
   const no = i18n.t('platforms.table.no');
+
+  const rowsHTML = ROWS.map((row) => {
+    const isYes = row.fpu === 'yes';
+    return `
+          <tr class="h-[52px] border-b border-panel">
+            <td class="${NAME_CELL}">${row.name}</td>
+            <td class="${VALUE_CELL} ${isYes ? YES : NO}">${isYes ? yes : no}</td>
+            <td class="${VALUE_CELL} ${MUTED}">${row.cores}</td>
+            <td class="${VALUE_CELL} ${MUTED}">${row.scalar}</td>
+            <td class="${VALUE_CELL} ${MUTED}">${row.audio}</td>
+          </tr>`;
+  }).join('');
 
   return `<section id="platforms" class="py-24 relative overflow-hidden">
   <div class="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-16">
@@ -45,49 +78,7 @@ export function Platforms(): string {
             <th scope="col" class="w-1/5 ${HEAD_CELL} text-center">${i18n.t('platforms.table.audio')}</th>
           </tr>
         </thead>
-        <tbody>
-          <tr class="h-[52px] border-b border-panel">
-            <td class="${NAME_CELL}">ESP32 Classic</td>
-            <td class="${VALUE_CELL} text-status-available">${yes}</td>
-            <td class="${VALUE_CELL}">2</td>
-            <td class="${VALUE_CELL}">Float</td>
-            <td class="${VALUE_CELL}">DAC + I2S</td>
-          </tr>
-          <tr class="h-[52px] border-b border-panel">
-            <td class="${NAME_CELL}">ESP32-S3</td>
-            <td class="${VALUE_CELL} text-status-available">${yes}</td>
-            <td class="${VALUE_CELL}">2</td>
-            <td class="${VALUE_CELL}">Float</td>
-            <td class="${VALUE_CELL}">I2S</td>
-          </tr>
-          <tr class="h-[52px] border-b border-panel">
-            <td class="${NAME_CELL}">ESP32-C3</td>
-            <td class="${VALUE_CELL} text-status-unsupported">${no}</td>
-            <td class="${VALUE_CELL}">1</td>
-            <td class="${VALUE_CELL}">Fixed16</td>
-            <td class="${VALUE_CELL}">I2S</td>
-          </tr>
-          <tr class="h-[52px] border-b border-panel">
-            <td class="${NAME_CELL}">ESP32-S2</td>
-            <td class="${VALUE_CELL} text-status-unsupported">${no}</td>
-            <td class="${VALUE_CELL}">1</td>
-            <td class="${VALUE_CELL}">Fixed16</td>
-            <td class="${VALUE_CELL}">I2S</td>
-          </tr>
-          <tr class="h-[52px] border-b border-panel">
-            <td class="${NAME_CELL}">ESP32-C6</td>
-            <td class="${VALUE_CELL} text-status-unsupported">${no}</td>
-            <td class="${VALUE_CELL}">1</td>
-            <td class="${VALUE_CELL}">Fixed16</td>
-            <td class="${VALUE_CELL}">I2S</td>
-          </tr>
-          <tr class="h-[52px] border-b border-panel">
-            <td class="${NAME_CELL}">Native (PC)</td>
-            <td class="${VALUE_CELL} text-status-available">${yes}</td>
-            <td class="${VALUE_CELL}">N</td>
-            <td class="${VALUE_CELL}">Float</td>
-            <td class="${VALUE_CELL}">SDL2</td>
-          </tr>
+        <tbody>${rowsHTML}
         </tbody>
       </table>
     </div>
