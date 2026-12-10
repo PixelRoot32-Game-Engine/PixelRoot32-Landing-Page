@@ -83,6 +83,7 @@ export const i18n = new I18nStore({
   en: {
     // Navigation
     'nav.features': 'Features',
+    'nav.benchmark': 'Benchmark',
     'nav.code': 'Code',
     'nav.showcase': 'Showcase',
     'nav.group.engine': 'Engine',
@@ -135,6 +136,20 @@ export const i18n = new I18nStore({
     'features.persistence.description': 'An optional module behind PIXELROOT32_ENABLE_* (off by default) keeps storage models apart from the medium: named key-value settings and numbered save slots behind one contract. Every call returns a typed StoreResult, every read takes a capacity and never writes past it, and each record carries a 16-byte CRC-32 envelope with a schema version. Adapters cover ESP32 NVS, host files, memory, and save slots on a microSD card. The service costs 16 bytes of static RAM.',
     'features.networking.title': 'Multiplayer Without a Router',
     'features.networking.description': 'ESP-NOW links two or more boards peer to peer, with no router: broadcast discovery, a fixed peer table, and per-message ACK, bounded retry and a 64-bit duplicate window. A Scene event hook drains in the update loop, NetCounter resyncs shared state by snapshot after a reboot, and a native loopback transport injects loss, duplication and reordering so the module is testable without hardware. Opt-in behind PIXELROOT32_ENABLE_*, default 0.',
+
+    // Render benchmark
+    // Final numbers only, each with its scene and its board. No before/after
+    // and no version note: the probe README carries those.
+    'bench.title': 'Measured frames, not guesses.',
+    'bench.subtitle': 'Frames per second measured on hardware. Three scenes on the classic ESP32 and the ESP32-S3.',
+    'bench.still.title': 'Still screen',
+    'bench.still.description': 'Sprites move over a still background. 64.2 FPS on the classic ESP32, 565.5 FPS on the ESP32-S3.',
+    'bench.scroll.title': 'Scrolling screen',
+    'bench.scroll.description': 'The camera pans, so every pixel changes. 31.2 FPS on the classic ESP32, 110.7 FPS on the ESP32-S3.',
+    'bench.iso.title': 'Isometric room',
+    'bench.iso.description': '225 tiles redrawn on every frame with a locked camera. 42.1 FPS on the classic ESP32, 178.0 FPS on the ESP32-S3.',
+    'bench.panels': 'Panels: ILI9341 320×240 at 55 MHz SPI on the classic ESP32. ST7735 128×128 at 40 MHz SPI on the ESP32-S3. Measured with the partial present on.',
+    'bench.link': 'How these numbers were measured',
     
     // Showcase
     'showcase.title': 'One Codebase. Two Worlds.',
@@ -234,6 +249,7 @@ export const i18n = new I18nStore({
   es: {
     // Navigation
     'nav.features': 'Características',
+    'nav.benchmark': 'Benchmark',
     'nav.code': 'Código',
     'nav.showcase': 'Showcase',
     'nav.group.engine': 'Motor',
@@ -286,6 +302,20 @@ export const i18n = new I18nStore({
     'features.persistence.description': 'Un módulo opcional tras PIXELROOT32_ENABLE_* (apagado por defecto) separa los modelos de almacenamiento del soporte físico: ajustes clave-valor con nombre y ranuras de guardado numeradas bajo un mismo contrato. Cada llamada devuelve un StoreResult tipado, cada lectura recibe una capacidad y nunca escribe más allá, y cada registro lleva una envoltura de 16 bytes con CRC-32 y versión de esquema. Hay adaptadores para NVS del ESP32, archivos en el host, memoria y ranuras en tarjeta microSD. El servicio ocupa 16 bytes de RAM estática.',
     'features.networking.title': 'Multijugador sin router',
     'features.networking.description': 'ESP-NOW conecta dos o más placas entre iguales, sin router: descubrimiento por broadcast, tabla de pares fija y, por mensaje, ACK, reintento acotado y una ventana de duplicados de 64 bits. Un hook de eventos de escena se drena en el update, NetCounter resincroniza por snapshot el estado compartido tras un reinicio, y un transporte loopback nativo inyecta pérdidas, duplicados y reordenamientos para probar el módulo sin hardware. Opcional tras PIXELROOT32_ENABLE_*, 0 por defecto.',
+
+    // Render benchmark
+    // Solo las cifras finales, cada una con su escena y su placa. Sin antes y
+    // después ni nota de versión: eso vive en el README de la sonda.
+    'bench.title': 'Fotogramas medidos, no estimaciones.',
+    'bench.subtitle': 'Fotogramas por segundo medidos en hardware. Tres escenas en el ESP32 clásico y el ESP32-S3.',
+    'bench.still.title': 'Pantalla quieta',
+    'bench.still.description': 'Sprites en movimiento sobre un fondo quieto. 64,2 FPS en el ESP32 clásico y 565,5 FPS en el ESP32-S3.',
+    'bench.scroll.title': 'Pantalla en scroll',
+    'bench.scroll.description': 'La cámara hace scroll, así que cambia cada píxel. 31,2 FPS en el ESP32 clásico y 110,7 FPS en el ESP32-S3.',
+    'bench.iso.title': 'Sala isométrica',
+    'bench.iso.description': '225 tiles redibujados en cada fotograma con la cámara fija. 42,1 FPS en el ESP32 clásico y 178,0 FPS en el ESP32-S3.',
+    'bench.panels': 'Paneles: ILI9341 de 320×240 a 55 MHz de SPI en el ESP32 clásico. ST7735 de 128×128 a 40 MHz de SPI en el ESP32-S3. Medido con el present parcial activado.',
+    'bench.link': 'Cómo se midieron estos números',
     
     // Showcase
     'showcase.title': 'Un Código. <span class="text-secondary">Dos Mundos.</span>',

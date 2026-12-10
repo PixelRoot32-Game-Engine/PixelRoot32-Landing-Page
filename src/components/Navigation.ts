@@ -14,6 +14,8 @@ export function Navigation(): string {
       // sits under one trigger, the platform story under another, and the bar
       // keeps room for the CTA instead of listing seven anchors flat.
       { label: i18n.t('nav.features'), href: '#features', group: 'engine' },
+      // The benchmark sits right after Features on the page, so it lists next to it.
+      { label: i18n.t('nav.benchmark'), href: '#render-benchmark', group: 'engine' },
       { label: i18n.t('nav.code'), href: '#code', group: 'engine' },
       { label: i18n.t('nav.showcase'), href: '#showcase', group: 'engine' },
       { label: i18n.t('nav.platforms'), href: '#platforms', group: 'platforms' },

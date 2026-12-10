@@ -1,6 +1,6 @@
 import './style.css'
 import './utils/analytics'
-import { Navigation, initNavigation, Hero, Features, CodeBlock, Showcase, BuiltWith, initBuiltWithImageModal, CTA, Tools, Footer, initToolsImageModal, Platforms, ModularCompilation } from './components';
+import { Navigation, initNavigation, Hero, Features, RenderBenchmark, CodeBlock, Showcase, BuiltWith, initBuiltWithImageModal, CTA, Tools, Footer, initToolsImageModal, Platforms, ModularCompilation } from './components';
 import { initLanguageSwitcher } from './components/LanguageSwitcher';
 import { initVersionDisplay } from './utils/version';
 import { i18n } from './i18n';
@@ -36,6 +36,7 @@ function renderApp(): void {
     Navigation(), 
     Hero(), 
     Features(), 
+    RenderBenchmark(),
     CodeBlock(), 
     Showcase(), 
     Platforms(),
