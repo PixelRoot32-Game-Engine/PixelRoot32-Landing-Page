@@ -1,75 +1,91 @@
 /**
  * Tools Component
  * Showcase section for PixelRoot32 developer tools
+ *
+ * Composition is the source file's: centred header, a 2-column card grid, a
+ * 16:9 media block with the real capture, and the full-screen image modal. The
+ * finish is the `09 Tools` board's and lives in the shared `MediaCard`: L1 surface,
+ * 2px `#888` border, hard black `4,4` offset, 6px accent strip, the 74x22
+ * `Available` pill, and the mono technical scale (12px description, 11px retro
+ * links, 10px by-line). This file only supplies the copy, the captures and the
+ * modal behaviour.
  */
 import { i18n } from '../i18n';
+import { MediaCard, SectionHeader, icon } from 'pixelroot32-components-landing-page';
+
+/**
+ * `tools.view` / `tools.learn_more` ship with a `→` inside a mono label and
+ * JetBrains Mono has no arrow (AGENTS.md §6.5): drop the character and let the
+ * shared glyph carry it. Resolved per render, not at module scope, so a language
+ * switch re-reads it.
+ */
+const stripArrow = (label: string): string => label.replace('\u2192', '').trim();
 
 export function Tools(): string {
-  return `<section id="tools" class="py-24 bg-surface/30 border-y border-border-ui">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="mb-16 text-center">
-      <h2 class="text-3xl lg:text-5xl font-black mb-4 tracking-tight">${i18n.t('tools.title')}</h2>
-      <p class="text-text-muted text-lg max-w-2xl mx-auto">${i18n.t('tools.subtitle')}</p>
-    </div>
+  const viewLabel = stripArrow(i18n.t('tools.view'));
+  const learnMoreLabel = stripArrow(i18n.t('tools.learn_more'));
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-      <!-- Sprite Compiler -->
-      <div class="space-y-6">
-        <div class="aspect-video bg-background border-4 border-border-ui shadow-block flex items-center justify-center relative group overflow-hidden cursor-pointer" data-tool-image="sprite-compiler">
-          <img src="/tools/sprite-compiler.webp" alt="PixelRoot32 Sprite Compiler" class="absolute inset-0 w-full h-full object-cover" style="object-position: top left;" />
-          <div class="absolute inset-0 bg-primary/5 group-hover:bg-transparent transition-colors"></div>
-          <div class="absolute bottom-4 right-4 bg-secondary text-background px-2 py-1 text-[10px] font-bold z-10">
-            ${i18n.t('tools.available')}
-          </div>
-        </div>
-        <div class="text-left px-4">
-          <h3 class="text-xl font-bold mb-2 italic">${i18n.t('tools.sprite_compiler.title')}</h3>
-          <p class="text-text-muted text-sm mb-4">${i18n.t('tools.sprite_compiler.description')}</p>
-          <div class="flex items-center gap-4">
-            <a href="https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Sprite-Sheet-Compiler" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-surface border-2 border-border-ui hover:border-secondary transition-all shadow-block hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-block-hover text-xs font-mono font-bold group/btn">
-              <span class="group-hover/btn:text-secondary transition-colors">${i18n.t('tools.view')}</span>
-              <svg class="w-3 h-3 text-text-muted group-hover/btn:text-secondary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-            </a>
-            <div class="flex items-center gap-2 text-[10px] text-text-muted font-mono uppercase tracking-wider">
-              <span>${i18n.t('tools.by')}</span>
-              <span class="w-1 h-1 rounded-full bg-border-ui"></span>
-              <span>GitHub</span>
-            </div>
-          </div>
-        </div>
-      </div>
+  return `<section id="tools" class="py-24">
+  <div class="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-16">
+    ${SectionHeader({
+      title: i18n.t('tools.title'),
+      deck: i18n.t('tools.subtitle'),
+      size: 'lg',
+      className: 'mb-20'
+    })}
 
-      <!-- Tilemap Editor -->
-      <div class="space-y-6">
-        <div class="aspect-video bg-background border-4 border-border-ui shadow-block flex items-center justify-center relative group overflow-hidden cursor-pointer" data-tool-image="tilemap-editor">
-          <img src="/tools/tilemap-editor.webp" alt="PixelRoot32 Tilemap Editor" class="absolute inset-0 w-full h-full object-cover grayscale-[0.2]" style="object-position: top left;" />
-          <div class="absolute inset-0 bg-background/30 group-hover:bg-background/10 transition-colors"></div>
-          <div class="absolute bottom-4 right-4 bg-secondary text-background px-2 py-1 text-[10px] font-bold z-10">
-            ${i18n.t('tools.available')}
-          </div>
-        </div>
-        <div class="text-left px-4">
-          <h3 class="text-xl font-bold mb-2 italic">${i18n.t('tools.tilemap_editor.title')}</h3>
-          <p class="text-text-muted text-sm mb-4">${i18n.t('tools.tilemap_editor.description')}</p>
-          <div class="flex items-center gap-4">
-            <a href="https://pixelroot32.com" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-surface border-2 border-border-ui hover:border-retro transition-all shadow-block hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-block-hover text-xs font-mono font-bold group/btn">
-              <span class="group-hover/btn:text-retro transition-colors">${i18n.t('tools.learn_more')}</span>
-              <svg class="w-3 h-3 text-text-muted group-hover/btn:text-retro transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-            </a>
-            <div class="flex items-center gap-2 text-[10px] text-text-muted font-mono uppercase tracking-wider">
-              <span>${i18n.t('tools.by')}</span>
-              <span class="w-1 h-1 rounded-full bg-border-ui"></span>
-              <span>PixelRoot32</span>
-            </div>
-          </div>
-        </div>
-      </div>
+    <!-- 32px column gap (board: 640-wide cards at x 64 / 736). The board's card
+         offset is #000000, not the grey canvas offset, so it stays a quiet edge
+         on the band — that is what the proposal draws. -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      ${MediaCard({
+        title: i18n.t('tools.sprite_compiler.title'),
+        description: i18n.t('tools.sprite_compiler.description'),
+        media: {
+          src: '/tools/sprite-compiler.webp',
+          alt: 'PixelRoot32 Sprite Compiler',
+          position: 'top left',
+          overlayClassName: 'bg-primary/5 group-hover:bg-transparent transition-colors',
+          clickable: true
+        },
+        mediaAttributes: { 'data-tool-image': 'sprite-compiler' },
+        badge: { label: i18n.t('tools.available') },
+        link: {
+          label: viewLabel,
+          href: 'https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Sprite-Sheet-Compiler',
+          icon: icon('arrowRight', 'w-3 h-3')
+        },
+        byline: i18n.t('tools.by'),
+        accent: 'secondary'
+      })}
+
+      ${MediaCard({
+        title: i18n.t('tools.tilemap_editor.title'),
+        description: i18n.t('tools.tilemap_editor.description'),
+        media: {
+          src: '/tools/tilemap-editor.webp',
+          alt: 'PixelRoot32 Tilemap Editor',
+          position: 'top left',
+          imageClassName: 'grayscale-[0.2]',
+          overlayClassName: 'bg-background/30 group-hover:bg-background/10 transition-colors',
+          clickable: true
+        },
+        mediaAttributes: { 'data-tool-image': 'tilemap-editor' },
+        badge: { label: i18n.t('tools.available') },
+        link: {
+          label: learnMoreLabel,
+          href: 'https://pixelroot32.com',
+          icon: icon('arrowRight', 'w-3 h-3')
+        },
+        byline: i18n.t('tools.by'),
+        accent: 'retro'
+      })}
     </div>
   </div>
 
   <!-- Image Modal: same full-screen split as the sample viewer, so the copy
        never sits on top of the screenshot. -->
-  <div id="tool-image-modal" class="fixed inset-0 z-[100] hidden bg-background/95 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="tool-image-modal-title">
+  <div id="tool-image-modal" class="fixed inset-0 z-[100] hidden bg-background/95" role="dialog" aria-modal="true" aria-labelledby="tool-image-modal-title">
     <button id="tool-image-modal-close" class="fixed top-4 right-4 z-[102] w-12 h-12 bg-surface border-2 border-border-ui hover:border-primary transition-all shadow-block flex items-center justify-center group">
       <svg class="w-6 h-6 text-text-muted group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -82,16 +98,16 @@ export function Tools(): string {
       </div>
 
       <aside class="shrink-0 w-full lg:w-[380px] xl:w-[440px] max-h-[45vh] lg:max-h-none overflow-y-auto bg-surface border-t-2 lg:border-t-0 lg:border-l-2 border-border-ui p-6 lg:p-8">
-        <span id="tool-image-modal-badge" class="inline-block px-2 py-1 text-[10px] font-bold mb-4">
+        <span id="tool-image-modal-badge" class="inline-flex items-center justify-center min-w-[74px] h-[22px] px-2 bg-secondary text-black text-[9px] font-mono font-bold mb-4">
           <span id="tool-image-modal-badge-text"></span>
         </span>
-        <h3 id="tool-image-modal-title" class="text-2xl font-bold mb-3"></h3>
-        <p id="tool-image-modal-description" class="text-sm text-text-muted mb-6"></p>
-        <div class="flex items-center gap-2 text-xs text-text-muted">
+        <h3 id="tool-image-modal-title" class="text-xl font-bold leading-[1.2] mb-3"></h3>
+        <p id="tool-image-modal-description" class="font-mono text-[12px] text-text-muted mb-6"></p>
+        <div class="flex items-center gap-2 text-[10px] text-border-ui">
           <span class="font-mono">${i18n.t('tools.by')}</span>
           <span>•</span>
           <span id="tool-image-modal-link-text" class="font-mono"></span>
-          <a id="tool-image-modal-link" href="#" target="_blank" class="font-mono transition-colors hidden"></a>
+          <a id="tool-image-modal-link" href="#" target="_blank" class="font-mono text-[11px] text-retro transition-colors hover:text-text-high hidden"></a>
         </div>
       </aside>
     </div>
@@ -166,28 +182,27 @@ export function initToolsImageModal(container: HTMLElement = document.body): voi
     // Set badge
     modalBadgeText.textContent = tool.badge;
     
-    // Update badge colors
-    modalBadge.className = 'inline-block px-2 py-1 text-[10px] font-bold mb-4';
+    // Same finish as the card: the 74x22 secondary pill, the mono text scale and
+    // the retro link the `09 Tools` board draws.
+    modalBadge.className = 'inline-flex items-center justify-center min-w-[74px] h-[22px] px-2 text-black text-[9px] font-mono font-bold mb-4';
     modalBadgeText.className = '';
-    modalTitle.className = 'text-2xl font-bold mb-3';
-    modalLink.className = 'font-mono transition-colors hover:text-primary';
-    
+    modalTitle.className = 'text-xl font-bold leading-[1.2] mb-3';
+    modalLink.className = 'inline-flex items-center gap-2 font-mono text-[11px] text-retro hover:text-text-high transition-colors';
+
     // Show link
     modalLink.classList.remove('hidden');
     modalLinkText.classList.add('hidden');
     modalLink.href = tool.link;
     modalLink.innerHTML = `
-      <span>${tool.linkText || i18n.t('tools.view')}</span>
-      <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+      <span>${stripArrow(tool.linkText || i18n.t('tools.view'))}</span>
+      <span>${icon('arrowRight', 'w-3 h-3')}</span>
     `;
-    
+
     if (tool.badgeColor === 'retro') {
-      modalBadge.classList.add('bg-retro', 'text-background');
+      modalBadge.classList.add('bg-retro');
       modalTitle.classList.add('text-text-muted');
-      modalLink.className = 'inline-flex items-center gap-2 px-4 py-2 bg-surface border-2 border-border-ui hover:border-retro transition-all shadow-block hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-block-hover text-xs font-mono font-bold';
     } else {
-      modalBadge.classList.add('bg-secondary', 'text-background');
-      modalLink.className = 'inline-flex items-center gap-2 px-4 py-2 bg-surface border-2 border-border-ui hover:border-secondary transition-all shadow-block hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-block-hover text-xs font-mono font-bold';
+      modalBadge.classList.add('bg-secondary');
     }
 
     // Show modal - ensure it's in body and has correct classes
