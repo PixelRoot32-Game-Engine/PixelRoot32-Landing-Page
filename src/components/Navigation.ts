@@ -10,14 +10,23 @@ export function Navigation(): string {
     title: '',
     subtitle: '',
     links: [
-      { label: i18n.t('nav.features'), href: '#features' },
-      { label: i18n.t('nav.platforms'), href: '#platforms' },
+      // Grouped the way Godot's site groups its own sections: the engine's story
+      // sits under one trigger, the platform story under another, and the bar
+      // keeps room for the CTA instead of listing seven anchors flat.
+      { label: i18n.t('nav.features'), href: '#features', group: 'engine' },
+      { label: i18n.t('nav.code'), href: '#code', group: 'engine' },
+      { label: i18n.t('nav.showcase'), href: '#showcase', group: 'engine' },
+      { label: i18n.t('nav.platforms'), href: '#platforms', group: 'platforms' },
+      { label: i18n.t('nav.modular'), href: '#modular', group: 'platforms' },
       { label: i18n.t('nav.samples'), href: '#built-with' },
-      { label: i18n.t('nav.modular'), href: '#modular' },
       { label: i18n.t('nav.tools'), href: '#tools' },
       { label: i18n.t('nav.documentation'), href: 'https://docs.pixelroot32.org' },
       { label: i18n.t('nav.github'), href: 'https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Game-Engine', variant: 'outline' }
     ],
+    groupLabels: {
+      engine: i18n.t('nav.group.engine'),
+      platforms: i18n.t('nav.group.platforms')
+    },
     i18n: i18n
   });
 }

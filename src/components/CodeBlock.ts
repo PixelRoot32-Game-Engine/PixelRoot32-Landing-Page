@@ -43,14 +43,14 @@ export function CodeBlock(): string {
             <span class="font-mono text-xs font-bold text-white truncate">platformio.ini</span>
           </div>
           <div class="p-5 bg-surface font-mono text-[13px] leading-6 overflow-x-auto">
-            <pre class="text-text-high"><span class="text-text-muted">; PixelRoot32 <span data-version-label>v1.14.0</span></span>
+            <pre class="text-text-high"><span class="text-text-muted">; PixelRoot32 <span data-version-label>v1.17.0</span></span>
 build_unflags = -std=gnu++11
 build_flags =
     -std=gnu++17
     -fno-exceptions
 
 lib_deps =
-    gperez88/PixelRoot32-Game-Engine@<span data-version-pin>^1.14.0</span></pre>
+    gperez88/PixelRoot32-Game-Engine@<span data-version-pin>^1.17.0</span></pre>
           </div>
         </div>
 
