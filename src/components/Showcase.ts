@@ -107,7 +107,7 @@ function frame({ label, badgeLabel, subtitle, description }: FrameOptions): stri
 }
 
 export function Showcase(): string {
-  return `<section id="showcase" class="py-24 bg-surface/30">
+  return `<section id="showcase" class="py-24">
   <div class="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-16">
     <h2 class="mb-40 text-center font-display font-bold text-3xl lg:text-[52px] leading-[1.2] tracking-tight">${i18n.t('showcase.title')}</h2>
 

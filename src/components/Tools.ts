@@ -25,7 +25,7 @@ export function Tools(): string {
   const viewLabel = stripArrow(i18n.t('tools.view'));
   const learnMoreLabel = stripArrow(i18n.t('tools.learn_more'));
 
-  return `<section id="tools" class="py-24 bg-surface/30">
+  return `<section id="tools" class="py-24">
   <div class="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-16">
     ${SectionHeader({
       title: i18n.t('tools.title'),

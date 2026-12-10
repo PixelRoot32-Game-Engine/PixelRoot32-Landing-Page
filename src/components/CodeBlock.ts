@@ -13,7 +13,7 @@
 import { i18n } from '../i18n';
 
 export function CodeBlock(): string {
-  return `<section id="code" class="py-24 relative overflow-hidden">
+  return `<section id="code" class="py-24 bg-surface/30 relative overflow-hidden">
   <div class="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-16">
     <div class="flex flex-col lg:flex-row lg:items-start gap-12">
       <div class="lg:w-1/2">

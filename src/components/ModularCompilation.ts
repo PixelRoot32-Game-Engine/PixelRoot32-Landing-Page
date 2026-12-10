@@ -59,7 +59,7 @@ function benefitCard(titleKey: string, descriptionKey: string): string {
 }
 
 export function ModularCompilation(): string {
-  return `<section id="modular" class="py-24 relative overflow-hidden">
+  return `<section id="modular" class="py-24 bg-surface/30 relative overflow-hidden">
   <div class="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-16">
     ${SectionHeader({
       title: i18n.t('modular.title'),
