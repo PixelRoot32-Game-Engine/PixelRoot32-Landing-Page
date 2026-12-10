@@ -14,28 +14,27 @@ PixelRoot32 is a high-performance 2D game engine written in C++17, specifically 
 
 ### Main Page (SPA - Single Page Application)
 
-- **Home:** `/` - Complete landing page with all sections
+Sections in the order the page renders them:
+
+- **Home:** `/` - Complete landing page
 - **Features:** `/#features` - In-depth technical analysis of the engine
+- **Render benchmark:** `/#render-benchmark` - Measured frame times for still, scrolling and isometric scenes
 - **Code:** `/#code` - Live code example
-- **Showcase:** `/#showcase` - PC (SDL2) vs ESP32 Hardware comparison
+- **Showcase:** `/#showcase` - PC (SDL2) vs ESP32 hardware comparison
 - **Platforms:** `/#platforms` - Supported hardware platforms
 - **Built With:** `/#built-with` - Sample projects and reference games
 - **Modular Compilation:** `/#modular` - `PIXELROOT32_ENABLE_*` build flags
 - **Tools:** `/#tools` - Developer tools
-- **WASM demo:** `/#wasm-demo` - The engine compiled to WebAssembly, runnable in the page
 
 ### External Resources
 
-- **Documentation:** `https://docs.pixelroot32.org`
+- **Documentation (engine):** `https://docs.pixelroot32.org`
 - **GitHub (Engine):** `https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Game-Engine`
 - **GitHub (Samples):** `https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Game-Engine/tree/main/examples`
 - **GitHub (Demo projects):** `https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Demo-Projects`
 - **GitHub (Sprite Compiler):** `https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Sprite-Sheet-Compiler`
 - **Main Website:** `https://pixelroot32.org`
 - **Tool Suite (Tilemap Editor):** `https://pixelroot32.com`
-
-### SEO/Technical Resources
-
 - **Sitemap XML:** `/sitemap.xml`
 - **Robots.txt:** `/robots.txt`
 - **Agent context (this file):** `/ai.md`
@@ -56,7 +55,7 @@ PixelRoot32 is a high-performance 2D game engine written in C++17, specifically 
 
 - **Language:** C++17 (requires `-std=gnu++17`, `-fno-exceptions`)
 - **Platforms:** ESP32 variants (hardware), PC/Native (SDL2), OLED via u8g2 (SSD1306, SH1106)
-- **Build:** PlatformIO (`lib_deps = gperez88/PixelRoot32-Game-Engine@^1.14.0`)
+- **Build:** PlatformIO (`lib_deps = gperez88/PixelRoot32-Game-Engine@^1.17.0`)
 
 ---
 
@@ -117,27 +116,20 @@ PixelRoot32 is a high-performance 2D game engine written in C++17, specifically 
 
 ### Current Version
 
-- **Engine:** v1.14.0
-- **Landing Page:** v1.0.0
+- **Engine:** v1.17.0
 
 ### Landing Page
 
 - The page is a **Single Page Application (SPA)** rendered with TypeScript/Vite
 - Supports **i18n** (English and Spanish) - language is detected from browser or saved in localStorage
-- There are no additional routes beyond home with anchors (#features, #code, #showcase, #platforms, #built-with, #modular, #tools, #wasm-demo)
+- There are no additional routes beyond home with anchors (#features, #render-benchmark, #code, #showcase, #platforms, #built-with, #modular, #tools)
 - The version badge and the install snippet are filled at runtime from the repository's latest GitHub tag; the static text in the markup is the no-JavaScript fallback, so a stale version there is not what a visitor sees
-
-### For Engine Development
-
-- All technical documentation is available at **<https://docs.pixelroot32.org/>**
-- For detailed engine specifications, refer to the documentation site
-- Modular compilation flags and platform-specific details are documented there
 
 ### Important Notes
 
 - **DO NOT invent** pricing information - the engine is open source (MIT)
 - **DO NOT invent** documentation URLs - use only those provided
-- For technical support, direct to GitHub Issues or Discord community
+- For technical support, direct to GitHub Issues or the Discord community
 
 ### How to Answer Questions
 
@@ -151,32 +143,7 @@ When answering questions about this product:
 
 ---
 
-## Additional Resources
-
-### Sitemap and SEO
-
-- **Sitemap XML:** `/sitemap.xml`
-- **Robots.txt:** `/robots.txt`
-- **Canonical URL:** `https://pixelroot32.org`
-
-### Technical Documentation (Engine)
-
-All engine documentation is available at: **<https://docs.pixelroot32.org/>**
-
-This includes:
-
-- Architecture overview
-- API reference
-- Physics system documentation
-- Audio subsystem (8-voice NES-style, render block and sound profiles)
-- Persistence module (settings, save slots, record envelope)
-- Networking module (ESP-NOW, loopback transport)
-- Memory management guide
-- Platform compatibility
-- Migration guides
-- Testing guidelines
-
-### Sample Projects (featured on landing)
+## Sample Projects (featured on landing)
 
 Six demos from `PixelRoot32-Demo-Projects`, in the order the page shows them:
 
@@ -188,20 +155,3 @@ Six demos from `PixelRoot32-Demo-Projects`, in the order the page shows them:
 6. **Space Invaders** - a fixed shooter with a marching formation, degradable bunkers and a bass line that speeds up; arena, projectile pool and explosion slots are sized at compile time
 
 The engine repository also ships 11 minimal examples, one per capability, at `https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Game-Engine/tree/main/examples`. The DOOM port in the demo repository is a GPL-2 derivative and is deliberately not featured on the landing page.
-
----
-
-## Build and Deploy
-
-```bash
-# Development
-npm run dev
-
-# Production build
-npm run build
-
-# Preview production
-npm run preview
-```
-
-Build output is generated in `/dist` and static content in `/public`.
