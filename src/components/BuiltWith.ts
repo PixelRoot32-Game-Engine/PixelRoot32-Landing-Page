@@ -1,8 +1,15 @@
 /**
  * BuiltWith Component
  * Showcase section for community projects built with PixelRoot32
+ *
+ * Composition is the source's: a centred section header, a 3x2 grid of square
+ * project cards and one `View More Samples` link. The finish is the board's
+ * (`odd/tasks/engine-impl/07-samples.png`): cards are L1 `#1A1A1A` with a 2px
+ * accent border at rest and no shadow, each carries a black media well that
+ * sits above a solid text panel (the copy never overlaps the screenshot).
  */
 import { i18n } from '../i18n';
+import { icon, SectionHeader } from 'pixelroot32-components-landing-page';
 
 const DEMOS_REPO_URL = 'https://github.com/PixelRoot32-Game-Engine/PixelRoot32-Demo-Projects';
 
@@ -10,29 +17,27 @@ const DEMOS_REPO_URL = 'https://github.com/PixelRoot32-Game-Engine/PixelRoot32-D
  * Accent classes are written out in full rather than interpolated, because
  * Tailwind scans source text for literal class names — a composed
  * `border-${accent}` never reaches the generated stylesheet.
+ *
+ * The border is the accent at rest (the board draws each card in its own
+ * accent), and the ESP32 pill follows it too. Black on `#CD2F50` is 4.1:1 and
+ * banned, so the `primary` pill takes white text; the other two keep black.
  */
 const ACCENTS = {
   primary: {
-    border: 'hover:border-primary',
-    badge: 'bg-primary/20 border-primary/30',
-    badgeText: 'text-primary',
-    badgeSolid: 'bg-primary text-background',
+    border: 'border-primary',
+    pill: 'bg-primary text-white',
     title: 'group-hover:text-primary',
     link: 'hover:text-primary',
   },
   secondary: {
-    border: 'hover:border-secondary',
-    badge: 'bg-secondary/20 border-secondary/30',
-    badgeText: 'text-secondary',
-    badgeSolid: 'bg-secondary text-background',
+    border: 'border-secondary',
+    pill: 'bg-secondary text-black',
     title: 'group-hover:text-secondary',
     link: 'hover:text-secondary',
   },
   retro: {
-    border: 'hover:border-retro',
-    badge: 'bg-retro/20 border-retro/30',
-    badgeText: 'text-retro',
-    badgeSolid: 'bg-retro text-background',
+    border: 'border-retro',
+    pill: 'bg-retro text-black',
     title: 'group-hover:text-retro',
     link: 'hover:text-retro',
   },
@@ -52,7 +57,8 @@ interface Project {
 
 /**
  * Ordered strongest first: the grid reads left to right, and the first card is
- * the one that has to earn the scroll.
+ * the one that has to earn the scroll. Accents cycle red / orange / yellow, the
+ * only three tones a card may use.
  */
 const PROJECTS: Project[] = [
   {
@@ -105,22 +111,31 @@ const PROJECTS: Project[] = [
   },
 ];
 
+/**
+ * `builtwith.view` / `builtwith.more_samples` ship with a trailing `→`, which
+ * JetBrains Mono has no glyph for (AGENTS.md §6.5). Drop the character and let
+ * the caller append the Tabler arrow instead.
+ */
+function labelWithoutArrow(label: string): string {
+  return label.replace(/\s*→\s*$/, '');
+}
+
 function projectCard(project: Project): string {
   const accent = ACCENTS[project.accent];
+  const title = i18n.t(project.key);
 
   return `<div class="group cursor-pointer">
-        <div class="bg-surface border-2 border-border-ui ${accent.border} transition-all shadow-block hover:translate-x-[-2px] hover:translate-y-[-2px] hover:shadow-block-hover overflow-hidden relative aspect-square" data-builtwith-project="${project.slug}" role="button" tabindex="0" aria-label="${i18n.t(project.key)}">
-          <img src="${project.image}" alt="${project.alt}" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
-          <div class="absolute top-2 right-2 ${accent.badge} backdrop-blur-sm px-2 py-1 rounded border">
-            <span class="text-[10px] font-mono font-bold ${accent.badgeText} uppercase">ESP32</span>
-          </div>
-          <div class="absolute bottom-0 left-0 right-0 h-44 p-6 flex flex-col overflow-hidden bg-background/80 backdrop-blur-[2px]">
-            <h3 class="text-xl font-bold mb-2 line-clamp-1 ${accent.title} transition-colors">${i18n.t(project.key)}</h3>
-            <p class="text-sm text-text-muted line-clamp-3">${i18n.t(`${project.key}.description`)}</p>
-            <div class="mt-auto pt-4 flex items-center gap-2 text-xs text-text-muted">
-              <span class="font-mono">${i18n.t('builtwith.by')}</span>
-              <span>•</span>
-              <a href="${DEMOS_REPO_URL}/tree/main/${project.category}/${project.slug}" target="_blank" rel="noopener noreferrer" class="${accent.link} transition-colors font-mono">${i18n.t('builtwith.view')}</a>
+        <div class="relative aspect-square overflow-hidden bg-surface border-2 ${accent.border} transition-shadow duration-200 hover:shadow-block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-retro" data-builtwith-project="${project.slug}" role="button" tabindex="0" aria-label="${title}">
+          <img src="${project.image}" alt="${project.alt}" loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+          <span class="absolute top-2 right-2 inline-flex h-7 min-w-[64px] items-center justify-center rounded-full px-3 text-[10px] font-mono font-bold uppercase leading-none ${accent.pill}">ESP32</span>
+          <!-- The shipped card floats its copy over the capture: black at 80% plus a 2px blur, 176px tall. -->
+          <div class="absolute bottom-0 left-0 right-0 flex h-44 flex-col overflow-hidden bg-background/80 px-6 py-6 backdrop-blur-[2px]">
+            <h3 class="line-clamp-1 text-xl font-bold leading-[1.2] text-white transition-colors ${accent.title}">${title}</h3>
+            <p class="mt-2 line-clamp-3 text-[15px] leading-[1.4] text-text-muted">${i18n.t(`${project.key}.description`)}</p>
+            <div class="mt-auto flex items-center justify-center gap-2 pt-4 text-[11px] font-mono text-palette-grey-mid">
+              <span>${i18n.t('builtwith.by')}</span>
+              <span aria-hidden="true">•</span>
+              <a href="${DEMOS_REPO_URL}/tree/main/${project.category}/${project.slug}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 transition-colors ${accent.link}">${labelWithoutArrow(i18n.t('builtwith.view'))}${icon('arrowRight', 'w-3 h-3')}</a>
             </div>
           </div>
         </div>
@@ -128,20 +143,22 @@ function projectCard(project: Project): string {
 }
 
 export function BuiltWith(): string {
-  return `<section id="built-with" class="py-24 bg-surface/30 border-y border-border-ui">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="mb-16 text-center">
-      <h2 class="text-3xl lg:text-5xl font-black mb-4 tracking-tight">${i18n.t('builtwith.title')}</h2>
-      <p class="text-text-muted text-lg max-w-2xl mx-auto">${i18n.t('builtwith.subtitle')}</p>
-    </div>
+  return `<section id="built-with" class="py-24">
+  <div class="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-16">
+    ${SectionHeader({
+      title: i18n.t('builtwith.title'),
+      deck: i18n.t('builtwith.subtitle'),
+      size: 'lg',
+      className: 'mb-20'
+    })}
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
       ${PROJECTS.map(projectCard).join('\n      ')}
     </div>
 
     <div class="mt-12 text-center">
-      <a href="${DEMOS_REPO_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 bg-surface border-2 border-border-ui hover:border-primary transition-all font-mono font-bold text-sm">
-        ${i18n.t('builtwith.more_samples')}
+      <a href="${DEMOS_REPO_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 w-[280px] items-center justify-center gap-2 bg-surface border-2 border-border-ui hover:border-primary transition-colors shadow-block font-mono font-bold text-[14px]">
+        ${labelWithoutArrow(i18n.t('builtwith.more_samples'))}${icon('arrowRight', 'w-3 h-3')}
       </a>
     </div>
   </div>
@@ -150,7 +167,7 @@ export function BuiltWith(): string {
        Full screen on purpose: the old centred dialog laid the description over
        the screenshot and both ended up squeezed. Here the image gets the stage
        and the copy gets a panel of its own; below the lg breakpoint they stack. -->
-  <div id="builtwith-image-modal" class="fixed inset-0 z-[100] hidden bg-background/95 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="builtwith-image-modal-title">
+  <div id="builtwith-image-modal" class="fixed inset-0 z-[100] hidden bg-background/95" role="dialog" aria-modal="true" aria-labelledby="builtwith-image-modal-title">
     <button id="builtwith-image-modal-close" class="fixed top-4 right-4 z-[102] w-12 h-12 bg-surface border-2 border-border-ui hover:border-primary transition-all shadow-block flex items-center justify-center group">
       <svg class="w-6 h-6 text-text-muted group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
@@ -163,13 +180,13 @@ export function BuiltWith(): string {
       </div>
 
       <aside class="shrink-0 w-full lg:w-[380px] xl:w-[440px] max-h-[45vh] lg:max-h-none overflow-y-auto bg-surface border-t-2 lg:border-t-0 lg:border-l-2 border-border-ui p-6 lg:p-8">
-        <span id="builtwith-image-modal-badge" class="inline-block px-2 py-1 text-[10px] font-bold mb-4">ESP32</span>
+        <span id="builtwith-image-modal-badge" class="inline-flex h-7 min-w-[64px] items-center justify-center rounded-full px-3 text-[10px] font-mono font-bold uppercase leading-none bg-panel text-white mb-4">ESP32</span>
         <h3 id="builtwith-image-modal-title" class="text-2xl font-bold mb-3"></h3>
         <p id="builtwith-image-modal-description" class="text-sm text-text-muted mb-6"></p>
         <div class="flex items-center gap-2 text-xs text-text-muted">
           <span class="font-mono">${i18n.t('builtwith.by')}</span>
           <span>•</span>
-          <a id="builtwith-image-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="font-mono transition-colors">${i18n.t('builtwith.view')}</a>
+          <a id="builtwith-image-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono transition-colors">${labelWithoutArrow(i18n.t('builtwith.view'))}${icon('arrowRight', 'w-3 h-3')}</a>
         </div>
       </aside>
     </div>
@@ -224,8 +241,8 @@ export function initBuiltWithImageModal(container: HTMLElement = document.body):
     modalTitle.textContent = i18n.t(project.key);
     modalDescription.textContent = i18n.t(`${project.key}.description`);
 
-    modalBadge.className = `inline-block px-2 py-1 text-[10px] font-bold mb-4 ${accent.badgeSolid}`;
-    modalLink.className = `font-mono transition-colors ${accent.link}`;
+    modalBadge.className = `inline-flex h-7 min-w-[64px] items-center justify-center rounded-full px-3 text-[10px] font-mono font-bold uppercase leading-none mb-4 ${accent.pill}`;
+    modalLink.className = `inline-flex items-center gap-1 font-mono transition-colors ${accent.link}`;
     modalLink.href = `${DEMOS_REPO_URL}/tree/main/${project.category}/${project.slug}`;
 
     modal.classList.remove('hidden');
